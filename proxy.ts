@@ -17,7 +17,29 @@ function contentSecurityPolicy(nonce: string) {
   ].join("; ");
 }
 
+const assetPolicy = [
+  "default-src 'none'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self'",
+  "font-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-ancestors 'none'",
+].join("; ");
+
+function isAsset(pathname: string) {
+  return (
+    pathname.startsWith("/_next/static/") || /\.[a-z0-9]+$/i.test(pathname)
+  );
+}
+
 export function proxy(request: NextRequest) {
+  // Missing assets render an HTML 404, so they still get a script-free policy.
+  if (isAsset(request.nextUrl.pathname)) {
+    const response = NextResponse.next();
+    response.headers.set("Content-Security-Policy", assetPolicy);
+    return response;
+  }
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = contentSecurityPolicy(nonce);
   // Next.js reads the nonce from the request CSP header and adds it to its own scripts.
@@ -30,10 +52,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    {
-      source: "/((?!_next/image$).*)",
-      missing: [{ type: "header", key: "next-router-prefetch" }],
-    },
-  ],
+  matcher: ["/((?!_next/image$).*)"],
 };
