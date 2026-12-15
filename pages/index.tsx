@@ -98,7 +98,4 @@ const IndexPage = () => (
   </Layout>
 );
 
-// Render per request so each response gets a fresh CSP nonce.
-export const getServerSideProps = async () => ({ props: {} });
-
 export default IndexPage;

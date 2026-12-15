@@ -32,7 +32,7 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      source: "/((?!_next/static/|_next/image$|_next/image/|favicon\\.ico$|healthz$).*)",
+      source: "/((?!_next/static/|_next/image$|_next/image/|healthz$).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },
