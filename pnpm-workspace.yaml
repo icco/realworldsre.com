@@ -1,4 +1,4 @@
-onlyBuiltDependencies:
-  - sharp
 minimumReleaseAgeExclude:
-  - '@icco/*'
+  - "@icco/*"
+allowBuilds:
+  sharp: true
